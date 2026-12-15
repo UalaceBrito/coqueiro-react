@@ -1,38 +1,25 @@
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import styled from 'styled-components'
-import Navbar from './components/Navbar.jsx'
-import Home from './pages/Home.jsx'
-import Sobre from './pages/Sobre.jsx'
-import Contato from './pages/Contato.jsx'
+import Layout from './components/Layout.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 
-const Main = styled.main`
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-`
-
-function NotFound() {
-  return (
-    <div>
-      <h1>Página não encontrada</h1>
-      <p>O endereço que você acessou não existe.</p>
-    </div>
-  )
-}
+const Home = lazy(() => import('./pages/Home.jsx'))
+const Sobre = lazy(() => import('./pages/Sobre.jsx'))
+const Contato = lazy(() => import('./pages/Contato.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <Main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/sobre" element={<Sobre />} />
-          <Route path="/contato" element={<Contato />} />
+    <ErrorBoundary>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="sobre" element={<Sobre />} />
+          <Route path="contato" element={<Contato />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Main>
-    </>
+        </Route>
+      </Routes>
+    </ErrorBoundary>
   )
 }
 
