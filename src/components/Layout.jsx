@@ -29,15 +29,17 @@ const Header = styled.header`
   position: sticky;
   top: 0;
   z-index: 50;
-  background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.white};
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
+  color: ${({ theme }) => theme.colors.text};
 `
 
 const Bar = styled.nav`
   max-width: ${({ theme }) => theme.maxWidth};
   margin: 0 auto;
-  padding: 0.9rem 1.5rem;
+  padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,18 +49,31 @@ const Bar = styled.nav`
 
 const Brand = styled(NavLink)`
   color: inherit;
+  font-family: ${({ theme }) => theme.fonts.display};
   font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   text-decoration: none;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.colors.primary};
+    vertical-align: middle;
+  }
 `
 
 const MenuButton = styled.button`
   display: none;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: ${({ theme }) => theme.radii.sm};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 999px;
   color: inherit;
-  padding: 0.4rem 0.7rem;
+  padding: 0.4rem 0.9rem;
   font: inherit;
   cursor: pointer;
 
@@ -72,16 +87,17 @@ const Links = styled.ul`
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 0.5rem;
+  gap: 0.25rem;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: ${({ $open }) => ($open ? 'flex' : 'none')};
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.5rem);
     right: 1.5rem;
     left: 1.5rem;
     flex-direction: column;
-    background: ${({ theme }) => theme.colors.primary};
+    background: ${({ theme }) => theme.colors.surface};
+    border: 1px solid ${({ theme }) => theme.colors.border};
     padding: 0.5rem;
     border-radius: ${({ theme }) => theme.radii.md};
     box-shadow: ${({ theme }) => theme.shadows.card};
@@ -90,19 +106,19 @@ const Links = styled.ul`
 
 const LinkItem = styled(NavLink)`
   display: block;
-  color: inherit;
+  color: ${({ theme }) => theme.colors.textMuted};
   text-decoration: none;
-  padding: 0.4rem 0.8rem;
-  border-radius: ${({ theme }) => theme.radii.sm};
-  opacity: 0.85;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: color 0.2s ease;
 
   &:hover {
-    opacity: 1;
+    color: ${({ theme }) => theme.colors.text};
   }
 
   &.active {
-    background: rgba(255, 255, 255, 0.2);
-    opacity: 1;
+    background: ${({ theme }) => theme.colors.primarySoft};
+    color: ${({ theme }) => theme.colors.primary};
   }
 `
 

@@ -7,18 +7,19 @@ const buttonStyles = css`
   justify-content: center;
   padding: 0.7rem 1.4rem;
   border: 2px solid ${({ theme }) => theme.colors.primary};
-  border-radius: ${({ theme }) => theme.radii.sm};
+  border-radius: 999px;
   background: ${({ theme }) => theme.colors.primary};
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.onPrimary};
   font: inherit;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
     background: ${({ theme }) => theme.colors.primaryHover};
     border-color: ${({ theme }) => theme.colors.primaryHover};
+    transform: translateY(-2px);
   }
 
   &:disabled {
@@ -38,10 +39,12 @@ export const ButtonLink = styled(Link)`
 export const SecondaryButtonLink = styled(Link)`
   ${buttonStyles}
   background: transparent;
-  color: ${({ theme }) => theme.colors.primary};
+  color: ${({ theme }) => theme.colors.text};
+  border-color: ${({ theme }) => theme.colors.border};
 
   &:hover {
     background: ${({ theme }) => theme.colors.primarySoft};
-    color: ${({ theme }) => theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primary};
+    color: ${({ theme }) => theme.colors.primary};
   }
 `
