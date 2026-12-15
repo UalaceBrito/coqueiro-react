@@ -10,7 +10,8 @@ Projeto React criado com:
 
 - `/` — Início
 - `/sobre` — Sobre
-- `/contato` — Contato
+- `/servicos` — Serviços e perguntas frequentes
+- `/contato` — Contato (com validação de formulário)
 
 ## Como executar
 
@@ -23,6 +24,20 @@ npm run dev
 
 ```bash
 npm run build
+```
+
+## Testes
+
+```bash
+npm run test
+```
+
+Os testes usam [Vitest](https://vitest.dev/) e cobrem a validação do formulário de contato (`src/utils/validateContact.js`).
+
+## Lint
+
+```bash
+npm run lint
 ```
 
 O arquivo `vercel.json` redireciona todas as rotas para `index.html`, para que a navegação do React Router funcione após o deploy na Vercel.

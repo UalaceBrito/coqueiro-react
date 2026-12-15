@@ -7,6 +7,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 const NAV_LINKS = [
   { to: '/', label: 'Início', end: true },
   { to: '/sobre', label: 'Sobre' },
+  { to: '/servicos', label: 'Serviços' },
   { to: '/contato', label: 'Contato' },
 ]
 

@@ -2,28 +2,9 @@ import { useState } from 'react'
 import styled from 'styled-components'
 import { Button } from '../components/Button.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+import { validateContact } from '../utils/validateContact.js'
 
 const INITIAL_VALUES = { name: '', email: '', message: '' }
-
-function validateContact(values) {
-  const errors = {}
-
-  if (values.name.trim().length < 2) {
-    errors.name = 'Informe seu nome com pelo menos 2 caracteres.'
-  }
-
-  if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'Informe um e-mail válido.'
-  }
-
-  if (values.message.trim().length < 10) {
-    errors.message = 'A mensagem deve ter pelo menos 10 caracteres.'
-  }
-
-  return errors
-}
 
 const Title = styled.h1`
   font-size: clamp(2rem, 4vw, 2.5rem);
