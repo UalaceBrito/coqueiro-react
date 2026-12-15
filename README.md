@@ -1,4 +1,4 @@
-# Coqueiro 360
+# Developer Web
 
 Projeto React criado com:
 
@@ -11,7 +11,9 @@ Projeto React criado com:
 - `/` — Início
 - `/sobre` — Sobre
 - `/servicos` — Serviços e perguntas frequentes
-- `/contato` — Contato (com validação de formulário)
+- `/contato` — Demonstração de formulário com validação local
+
+O formulário **não envia nem armazena mensagens**. Antes de usá-lo para contato real, configure um serviço de envio e adapte a interface para informar o resultado real da operação.
 
 ## Como executar
 

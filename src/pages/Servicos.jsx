@@ -116,7 +116,7 @@ const FAQ = [
   {
     question: 'Como funciona o orçamento?',
     answer:
-      'Enviamos uma proposta detalhada com escopo, prazos e valores, sem custos ocultos. Entre em contato para uma análise inicial.',
+      'Uma proposta pode detalhar o escopo, os prazos e os valores após uma análise inicial das necessidades do projeto.',
   },
 ]
 
@@ -153,7 +153,7 @@ function Servicos() {
         </Faq>
       </Section>
 
-      <ButtonLink to="/contato">Solicitar orçamento</ButtonLink>
+      <ButtonLink to="/contato">Conhecer o formulário</ButtonLink>
     </>
   )
 }

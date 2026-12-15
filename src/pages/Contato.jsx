@@ -22,7 +22,7 @@ const Card = styled.div`
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.md};
   box-shadow: ${({ theme }) => theme.shadows.card};
-  padding: 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
 `
 
 const Form = styled.form`
@@ -68,8 +68,9 @@ const Feedback = styled.p`
   margin: 0;
   padding: 0.85rem 1rem;
   border-radius: ${({ theme }) => theme.radii.sm};
-  background: ${({ theme }) => theme.colors.primarySoft};
-  color: ${({ theme }) => theme.colors.primary};
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  color: ${({ theme }) => theme.colors.text};
   font-weight: 600;
 `
 
@@ -78,12 +79,13 @@ function Contato() {
 
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState({})
-  const [submitted, setSubmitted] = useState(false)
+  const [checked, setChecked] = useState(false)
 
   function handleChange(event) {
     const { name, value } = event.target
     setValues((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: undefined }))
+    setChecked(false)
   }
 
   function handleSubmit(event) {
@@ -92,24 +94,27 @@ function Contato() {
     setErrors(validationErrors)
 
     if (Object.keys(validationErrors).length > 0) {
-      setSubmitted(false)
+      setChecked(false)
+      document.getElementById(Object.keys(validationErrors)[0])?.focus()
       return
     }
 
-    // Sem backend neste projeto: a mensagem não é enviada a nenhum serviço.
-    setSubmitted(true)
-    setValues(INITIAL_VALUES)
+    setChecked(true)
   }
 
   return (
     <>
       <Title>Fale conosco</Title>
-      <Subtitle>Envie sua dúvida ou sugestão e nossa equipe entrará em contato.</Subtitle>
+      <Subtitle>
+        Este formulário é uma demonstração. O envio ainda não está configurado; não insira informações sensíveis.
+      </Subtitle>
 
       <Card>
         <Form onSubmit={handleSubmit} noValidate>
-          {submitted && (
-            <Feedback role="status">Mensagem registrada com sucesso. Obrigado pelo contato!</Feedback>
+          {checked && (
+            <Feedback role="status">
+              Campos validados. Sua mensagem não foi enviada nem armazenada: o serviço de contato ainda não está configurado.
+            </Feedback>
           )}
 
           <Field>
@@ -158,7 +163,7 @@ function Contato() {
             {errors.message && <ErrorText id="message-error">{errors.message}</ErrorText>}
           </Field>
 
-          <Button type="submit">Enviar mensagem</Button>
+          <Button type="submit">Validar formulário</Button>
         </Form>
       </Card>
     </>

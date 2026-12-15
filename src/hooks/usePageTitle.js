@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const APP_NAME = 'Coqueiro 360'
+const APP_NAME = 'Developer Web'
 
 export function usePageTitle(title) {
   useEffect(() => {

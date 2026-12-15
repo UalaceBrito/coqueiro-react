@@ -106,7 +106,7 @@ function Sobre() {
         </Steps>
       </Section>
 
-      <ButtonLink to="/contato">Quero conversar com a equipe</ButtonLink>
+      <ButtonLink to="/contato">Conhecer o formulário</ButtonLink>
     </>
   )
 }

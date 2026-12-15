@@ -34,15 +34,64 @@ const marquee = keyframes`
 `
 
 const scrollReveal = css`
-  @supports (animation-timeline: view()) {
-    animation: ${fadeUp} linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ${fadeUp} linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
   }
 `
 
 const Hero = styled.section`
-  padding: clamp(3rem, 10vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem);
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: 1fr;
+  }
+`
+
+const HeroArt = styled.div`
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.md};
+  background:
+    radial-gradient(circle at 50% 50%, rgba(198, 255, 61, 0.16), transparent 55%),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(255,255,255,.04) 60px),
+    repeating-linear-gradient(0deg, transparent 0 59px, rgba(255,255,255,.04) 60px),
+    ${({ theme }) => theme.colors.surface};
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    border: 1px solid ${({ theme }) => theme.colors.primary};
+    border-radius: 50%;
+  }
+
+  &::after {
+    width: 45%;
+    opacity: 0.5;
+  }
+
+  span {
+    position: relative;
+    z-index: 1;
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-size: clamp(4rem, 11vw, 8rem);
+    font-weight: 700;
+    letter-spacing: -0.1em;
+    color: ${({ theme }) => theme.colors.primary};
+  }
 `
 
 const Eyebrow = styled.span`
@@ -67,7 +116,7 @@ const Eyebrow = styled.span`
 
 const Title = styled.h1`
   max-width: 14ch;
-  font-size: clamp(2.8rem, 9vw, 7rem);
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
   font-weight: 700;
   line-height: 0.98;
   margin-bottom: 1.75rem;
@@ -258,6 +307,21 @@ const CallToAction = styled.section`
     margin-bottom: 2rem;
     font-size: 1.1rem;
   }
+
+  a {
+    background: ${({ theme }) => theme.colors.onPrimary};
+    border-color: ${({ theme }) => theme.colors.onPrimary};
+    color: ${({ theme }) => theme.colors.text};
+  }
+
+  a:hover {
+    background: ${({ theme }) => theme.colors.surface};
+    border-color: ${({ theme }) => theme.colors.surface};
+  }
+
+  a:focus-visible {
+    outline-color: ${({ theme }) => theme.colors.onPrimary};
+  }
 `
 
 const HEADLINE = 'Sites que se destacam pelo detalhe.'.split(' ')
@@ -319,26 +383,31 @@ function Home() {
   return (
     <>
       <Hero>
-        <Eyebrow>Estúdio de desenvolvimento web</Eyebrow>
-        <Title>
-          {HEADLINE.map((word, index) => (
-            <Word
-              key={word}
-              style={{ '--i': index }}
-              className={index === HEADLINE.length - 1 ? 'accent' : undefined}
-            >
-              {word}
-            </Word>
-          ))}
-        </Title>
-        <Lead>
-          Projetamos e desenvolvemos experiências web rápidas, acessíveis e memoráveis para marcas
-          que querem ser lembradas.
-        </Lead>
-        <Actions>
-          <ButtonLink to="/contato">Iniciar um projeto</ButtonLink>
-          <SecondaryButtonLink to="/servicos">Nossos serviços</SecondaryButtonLink>
-        </Actions>
+        <div>
+          <Eyebrow>Estúdio de desenvolvimento web</Eyebrow>
+          <Title>
+            {HEADLINE.map((word, index) => (
+              <Word
+                key={word}
+                style={{ '--i': index }}
+                className={index === HEADLINE.length - 1 ? 'accent' : undefined}
+              >
+                {word}
+              </Word>
+            ))}
+          </Title>
+          <Lead>
+            Projetamos e desenvolvemos experiências web rápidas, acessíveis e memoráveis para marcas
+            que querem ser lembradas.
+          </Lead>
+          <Actions>
+            <ButtonLink to="/contato">Ver contato</ButtonLink>
+            <SecondaryButtonLink to="/servicos">Nossos serviços</SecondaryButtonLink>
+          </Actions>
+        </div>
+        <HeroArt aria-hidden="true">
+          <span>dw.</span>
+        </HeroArt>
       </Hero>
 
       <Marquee aria-hidden="true">
@@ -386,9 +455,9 @@ function Home() {
       <CallToAction aria-labelledby="contato-cta">
         <h2 id="contato-cta">Tem um projeto em mente?</h2>
         <p>
-          Conte o objetivo, o prazo e o que você imagina. Respondemos com uma proposta inicial.
+          Organize suas ideias e conheça a demonstração do nosso formulário de contato.
         </p>
-        <ButtonLink to="/contato">Falar com a equipe</ButtonLink>
+        <ButtonLink to="/contato">Conhecer o formulário</ButtonLink>
       </CallToAction>
     </>
   )

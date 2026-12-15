@@ -158,8 +158,16 @@ function Layout() {
     <>
       <SkipLink href="#conteudo">Pular para o conteúdo</SkipLink>
       <Header>
-        <Bar>
-          <Brand to="/">Coqueiro 360</Brand>
+        <Bar
+          aria-label="Navegação principal"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && menuOpen) {
+              setMenuOpen(false)
+              event.currentTarget.querySelector('button')?.focus()
+            }
+          }}
+        >
+          <Brand to="/" onClick={() => setMenuOpen(false)}>Developer Web</Brand>
           <MenuButton
             type="button"
             aria-expanded={menuOpen}
@@ -188,8 +196,8 @@ function Layout() {
 
       <Footer>
         <FooterInner>
-          <span>© {CURRENT_YEAR} Coqueiro 360. Todos os direitos reservados.</span>
-          <span>Feito com React</span>
+          <span>© {CURRENT_YEAR} Developer Web.</span>
+          <span>Design e desenvolvimento para a web.</span>
         </FooterInner>
       </Footer>
     </>
